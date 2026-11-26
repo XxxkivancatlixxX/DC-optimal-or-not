@@ -1,0 +1,73 @@
+{
+  "_note": "PLACEHOLDERS. Replace ids, layers, weights and thresholds with the team's final criteria list. Weights are normalised automatically. Leave out min/max to scale each layer between its own national min and max.",
+  "criteria": [
+    {
+      "id": "seismic_hazard",
+      "layer": "layers/seismic_pga.asc",
+      "direction": "cost",
+      "weight": 1,
+      "label": "Seismic hazard",
+      "unit": "g PGA"
+    },
+    {
+      "id": "water_stress",
+      "layer": "layers/water_stress.asc",
+      "direction": "cost",
+      "weight": 1,
+      "label": "Water stress",
+      "unit": "index"
+    },
+    {
+      "id": "mean_annual_temp",
+      "layer": "layers/mean_annual_temp.asc",
+      "direction": "cost",
+      "weight": 1,
+      "label": "Mean annual temperature",
+      "unit": "°C"
+    },
+    {
+      "id": "grid_distance_km",
+      "layer": "layers/dist_substation_km.asc",
+      "direction": "cost",
+      "weight": 1,
+      "label": "Distance to substation",
+      "unit": "km"
+    },
+    {
+      "id": "renewable_potential",
+      "layer": "layers/renewable_potential.asc",
+      "direction": "benefit",
+      "weight": 1,
+      "label": "Renewable potential",
+      "unit": "index"
+    },
+    {
+      "id": "flood_susceptibility",
+      "layer": "layers/flood_susceptibility.asc",
+      "direction": "cost",
+      "weight": 1,
+      "label": "Flood susceptibility",
+      "unit": "index"
+    }
+  ],
+  "hard_constraints": [
+    {
+      "layer": "layers/slope_deg.asc",
+      "op": ">",
+      "value": 15,
+      "reason": "slope too steep to build"
+    },
+    {
+      "layer": "layers/protected_area.asc",
+      "op": "==",
+      "value": 1,
+      "reason": "inside a protected area"
+    }
+  ],
+  "verdict": {
+    "optimal_percentile": 90,
+    "acceptable_percentile": 60,
+    "optimal_gap": 5,
+    "search_radius_km": 50
+  }
+}
