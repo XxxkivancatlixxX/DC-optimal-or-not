@@ -1,0 +1,12 @@
+Put your converted maps in this folder, named exactly like this (ESRI ASCII grid, EPSG:4326, same grid for all):
+
+  seismic_pga.asc            seismic hazard
+  water_stress.asc           water stress
+  mean_annual_temp.asc       mean annual temperature
+  dist_substation_km.asc     distance to nearest substation, km
+  renewable_potential.asc    combined solar + wind index
+  flood_susceptibility.asc   flood susceptibility
+  slope_deg.asc              slope in degrees (hard constraint)
+  protected_area.asc         1 inside a protected area, 0 outside (hard constraint)
+
+See README.md, section "Preparing the layers".
