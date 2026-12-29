@@ -1,0 +1,26 @@
+{
+  "_note": "v2: ten criteria, equal weights. Grouped indices (cooling, connectivity, access) are built by scripts/prep_layers.py and share one weight each so the same advantage is not counted twice. Flood moved from a criterion to an exclusion (cells at least half inside the 100-year flood zone, scripts/flood_fraction.py).",
+  "criteria": [
+    {"id": "seismic_hazard", "layer": "layers/seismic_pga.asc", "direction": "cost", "weight": 1, "label": "Deprem tehlikesi", "unit": "g"},
+    {"id": "water_stress", "layer": "layers/water_stress.asc", "direction": "cost", "weight": 1, "label": "Su stresi", "unit": "0-5"},
+    {"id": "cooling_climate", "layer": "layers/cooling_index.asc", "direction": "benefit", "weight": 1, "label": "Soğutma iklimi", "unit": "0-1"},
+    {"id": "grid_distance_154kv", "layer": "layers/dist_substation154_km.asc", "direction": "cost", "weight": 1, "label": "154 kV+ trafoya uzaklık", "unit": "km"},
+    {"id": "grid_reliability", "layer": "layers/grid_outage_min.asc", "direction": "cost", "weight": 1, "label": "Elektrik kesinti süresi", "unit": "dk/yıl"},
+    {"id": "renewable_potential", "layer": "layers/renewable_potential.asc", "direction": "benefit", "weight": 1, "label": "Yenilenebilir enerji potansiyeli", "unit": "0-1"},
+    {"id": "connectivity", "layer": "layers/connectivity_index.asc", "direction": "benefit", "weight": 1, "label": "Bağlantı ve kullanıcıya yakınlık", "unit": "0-1"},
+    {"id": "access", "layer": "layers/access_index.asc", "direction": "benefit", "weight": 1, "label": "Ulaşım erişimi", "unit": "0-1"},
+    {"id": "wildfire", "layer": "layers/wildfire_burnt_km2_10km.asc", "direction": "cost", "weight": 1, "label": "Orman yangını", "unit": "km²", "min": 0, "max": 34},
+    {"id": "landslide", "layer": "layers/landslide_class.asc", "direction": "cost", "weight": 1, "label": "Heyelan duyarlılığı", "unit": "1-5"}
+  ],
+  "hard_constraints": [
+    {"layer": "layers/slope_deg.asc", "op": ">", "value": 15, "reason": "slope too steep to build"},
+    {"layer": "layers/protected_area.asc", "op": "==", "value": 1, "reason": "inside a protected area"},
+    {"layer": "layers/flood_fraction.asc", "op": ">=", "value": 0.5, "reason": "at least half the cell is in the 100-year flood zone"}
+  ],
+  "verdict": {
+    "optimal_percentile": 90,
+    "acceptable_percentile": 60,
+    "optimal_gap": 5,
+    "search_radius_km": 50
+  }
+}
