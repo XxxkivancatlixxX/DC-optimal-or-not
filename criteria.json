@@ -1,5 +1,5 @@
 {
-  "_note": "PLACEHOLDERS. Replace ids, layers, weights and thresholds with the team's final criteria list. Weights are normalised automatically. Leave out min/max to scale each layer between its own national min and max.",
+  "_note": "6-criterion physical and resource model (baseline), equal weights. Weights are normalised automatically; without min/max a layer is scaled between its own national min and max.",
   "criteria": [
     {
       "id": "seismic_hazard",
